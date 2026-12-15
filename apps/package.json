@@ -1,0 +1,13 @@
+{
+  "name": "pouls-d-un-pays",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently --kill-others-on-fail -n back,front,open -c blue,green,gray \"npm:dev:back\" \"npm:dev:front\" \"npm:open\"",
+    "dev:back": "uv run --directory backend main.py",
+    "dev:front": "npm --prefix frontend run dev",
+    "open": "node scripts/open-tabs.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
